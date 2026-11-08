@@ -8,7 +8,6 @@ return {
     local null_ls = require 'null-ls'
     local formatting = null_ls.builtins.formatting -- to setup formatters
     local diagnostics = null_ls.builtins.diagnostics -- to setup linters
-
     -- Formatters & linters for mason to install
     require('mason-null-ls').setup {
       ensure_installed = {
@@ -17,12 +16,17 @@ return {
         'checkmake', -- linter for Makefiles
         'stylua', -- lua formatter; Already installed via Mason
         'prettier',
+        'taplo', -- Toml formatter
       },
       automatic_installation = true,
     }
 
+    local rust_formatter = require 'none-ls.formatting.rustfmt'
+    local taplo_formatter = require 'none-ls.formatting.taplo'
     local sources = {
       formatting.clang_format,
+      rust_formatter.with { extra_args = { '--edition=2024' } },
+      taplo_formatter,
       diagnostics.checkmake,
       formatting.prettier.with { filetypes = { 'html', 'json', 'yaml', 'markdown' } },
       formatting.stylua,
